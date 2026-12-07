@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem("frTheme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("frAccents")==="1")document.documentElement.classList.add("acc-on")}catch(e){}</script>
-<title>Unité 4 · Dossier Français — v1.4.4</title>
+<title>Unité 4 · Dossier Français — v1.4.5</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='6' width='28' height='20' rx='3'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='6' width='10' height='20' fill='%23002654'/%3E%3Crect x='12' y='6' width='9' height='20' fill='%23ffffff'/%3E%3Crect x='21' y='6' width='9' height='20' fill='%23ce1126'/%3E%3C/g%3E%3Crect x='2' y='6' width='28' height='20' rx='3' fill='none' stroke='%2316243d' stroke-opacity='.35'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -681,7 +681,7 @@
   <header class="top">
     <div class="brand">
       <a class="backlink" href="/">‹ Tous les dossiers</a>
-      <div class="eyebrow">French Basic Course · Unit 4 · v1.4.4</div>
+      <div class="eyebrow">French Basic Course · Unit 4 · v1.4.5</div>
       <h1><b>Unité&nbsp;4</b> · Le Dossier&nbsp;<span>Français</span></h1>
     </div>
     <div class="topright">
@@ -966,8 +966,9 @@
   </section>
 
   <footer>
-    <strong>Dossier Unité 4 · v1.4.4</strong> — built from the <em>French Basic Course, Textbook 4</em>, Chapters 16 (Family Through Generations), 17 (Urban Dynamics), 18 (Health, Sports, and Medicine) and 19 (Emergencies and Disasters), plus AOL 220 vocabulary. Conjugations are present indicative; the passé composé is drilled in Grammaire. Engine forked from the Unité 3 Dossier v1.3.0.1.<br>
+    <strong>Dossier Unité 4 · v1.4.5</strong> — built from the <em>French Basic Course, Textbook 4</em>, Chapters 16 (Family Through Generations), 17 (Urban Dynamics), 18 (Health, Sports, and Medicine) and 19 (Emergencies and Disasters), plus AOL 220 vocabulary. Conjugations are present indicative; the passé composé is drilled in Grammaire. Engine forked from the Unité 3 Dossier v1.3.0.1.<br>
     <details class="changelog"><summary>Changelog</summary>
+    <span style="color:var(--mute)">v1.4.5 (7 Dec 2026): <strong>“Je connais déjà ✓” in Spelling clears the miss panel.</strong> After a wrong or skipped answer in Spelling, marking the word known left the red You / Correct panel on screen under “Marked known”. The panel now clears and the button hides. Only Spelling changed: no card, answer or saved progress changed.<br></span>
     <span style="color:var(--mute)">v1.4.4 (7 Dec 2026): <strong>“Je connais déjà ✓” works in Recognize mode.</strong> After you answer in Recognize, the button marked the word known but showed nothing, and a red “× 0/3” chip from a miss stayed on screen. It now shows “✓ Marked known” in place of the chip and the card tag updates. Only Recognize changed: no card, answer or saved progress changed.<br></span>
     <span style="color:var(--mute)">v1.4.3 (18 Nov 2026): <strong>Link to the Passé composé mastery lesson.</strong> The Passé composé : avoir ou être topic in Prépa examen → Grammaire now ends with a link to the new Passé composé mastery lesson, a separate page that teaches the whole tense from the ground up. No drill, answer, accepted form or progress changed.<br></span>
     <span style="color:var(--mute)">v1.4.2 (16 Nov 2026): <strong>Links to the mastery lessons.</strong> The Grammar notes of three drills now end with links to the mastery lessons, separate pages that teach a concept from the ground up: <em>Le pronom relatif dont (+ qui, que, où)</em> links to Relative pronouns, part 1: Qui, que, où and to Relative pronouns, part 2: Dont et lequel; <em>Ce qui, ce que, ce dont</em> and <em>La mise en relief</em> link to Relative pronouns, part 1: Qui, que, où. The Relative pronouns topic in Prépa examen → Grammaire shows the same links. No drill, answer, accepted form or progress changed.<br></span>
@@ -3248,7 +3249,7 @@ function renderVoc(){
     if(vocTrain) rb.style.display="none";
     act.appendChild(rb); act.appendChild(cb); act.appendChild(nb); card.appendChild(act);
     var mk=el("button","ghost","Je connais déjà ✓"); mk.style.display="none"; mk.style.marginTop="10px";
-    mk.onclick=function(){ markKnown(state.vocabStats, state.vocab, v.f); mk.disabled=true;
+    mk.onclick=function(){ markKnown(state.vocabStats, state.vocab, v.f); mk.disabled=true; mk.style.display="none"; fbv.innerHTML="";
       tag.textContent=vocTagText();
       vd.style.display="block"; vd.className="verdict ok"; vd.textContent="✓ Marked known — "+v.f+" (a future miss puts it back in rotation)";
       saveState(); refreshDash(); refreshVocTableIfOpen();

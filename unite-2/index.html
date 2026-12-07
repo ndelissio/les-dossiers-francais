@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem("frTheme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("frAccents")==="1")document.documentElement.classList.add("acc-on")}catch(e){}</script>
-<title>Unité 2 · Dossier Français — v2.4.4</title>
+<title>Unité 2 · Dossier Français — v2.4.5</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='2' y='6' width='28' height='20' rx='3'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='6' width='10' height='20' fill='%23002654'/%3E%3Crect x='12' y='6' width='9' height='20' fill='%23ffffff'/%3E%3Crect x='21' y='6' width='9' height='20' fill='%23ce1126'/%3E%3C/g%3E%3Crect x='2' y='6' width='28' height='20' rx='3' fill='none' stroke='%2316243d' stroke-opacity='.35'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -677,7 +677,7 @@
   <header class="top">
     <div class="brand">
       <a class="backlink" href="/">‹ Tous les dossiers</a>
-      <div class="eyebrow">French Basic Course · Unit 2 · v2.4.4</div>
+      <div class="eyebrow">French Basic Course · Unit 2 · v2.4.5</div>
       <h1><b>Unité&nbsp;2</b> · Le Dossier&nbsp;<span>Français</span></h1>
     </div>
     <div class="topright">
@@ -961,8 +961,9 @@
 
 
   <footer>
-    <strong>Dossier Unité 2 · v2.4.4</strong> — built from the <em>French Basic Course, Textbook 2 (Sept 2025)</em>, Chapters 6–9 (Housing · Food · Health · Social events). The Conjugaison progress bar tracks the passé composé and the imparfait; présent is reps only. Engine forked from the Unité 1 Dossier v3.1.0.1.<br>
+    <strong>Dossier Unité 2 · v2.4.5</strong> — built from the <em>French Basic Course, Textbook 2 (Sept 2025)</em>, Chapters 6–9 (Housing · Food · Health · Social events). The Conjugaison progress bar tracks the passé composé and the imparfait; présent is reps only. Engine forked from the Unité 1 Dossier v3.1.0.1.<br>
     <details class="changelog"><summary>Changelog</summary>
+    <span style="color:var(--mute)">v2.4.5 (7 Dec 2026): <strong>“Je connais déjà ✓” in Spelling clears the miss panel.</strong> After a wrong or skipped answer in Spelling, marking the word known left the red You / Correct panel on screen under “Marked known”. The panel now clears and the button hides. Only Spelling changed: no card, answer or saved progress changed.<br></span>
     <span style="color:var(--mute)">v2.4.4 (7 Dec 2026): <strong>“Je connais déjà ✓” works in Recognize mode.</strong> After you answer in Recognize, the button marked the word known but showed nothing, and a red “× 0/3” chip from a miss stayed on screen. It now shows “✓ Marked known” in place of the chip and the card tag updates. Only Recognize changed: no card, answer or saved progress changed.<br></span>
     <span style="color:var(--mute)">v2.4.3 (18 Nov 2026): <strong>Link to the Passé composé mastery lesson, and retourner in the être list.</strong> The Grammar notes of six passé composé drills (<em>forms with avoir</em>, <em>negation &amp; questions</em>, <em>avec être</em>, <em>être ou avoir ? (verbes spéciaux)</em>, <em>verbes pronominaux</em>, <em>Participes passés</em>) now end with a link to the new Passé composé mastery lesson, a separate page that teaches the whole tense from the ground up. The same link shows under the Passé composé topics in Prépa examen → Grammaire. The être verbs in the <em>avec être</em> notes now include <em>retourner</em> (17 verbs, as in the drill's own sentences). No drill, answer, accepted form or progress changed.<br></span>
     <span style="color:var(--mute)">v2.4.2 (16 Nov 2026): <strong>Link to the mastery lesson.</strong> The Grammar notes of <em>Pronoms relatifs — qui, que, où</em> now end with a link to the Relative pronouns, part 1: Qui, que, où mastery lesson, a separate page that teaches the three pronouns from the ground up. No drill, answer, accepted form or progress changed.<br></span>
@@ -2574,7 +2575,7 @@ function renderVoc(){
     if(vocTrain) rb.style.display="none";
     act.appendChild(rb); act.appendChild(cb); act.appendChild(nb); card.appendChild(act);
     var mk=el("button","ghost","Je connais déjà ✓"); mk.style.display="none"; mk.style.marginTop="10px";
-    mk.onclick=function(){ markKnown(state.vocabStats, state.vocab, v.f); mk.disabled=true;
+    mk.onclick=function(){ markKnown(state.vocabStats, state.vocab, v.f); mk.disabled=true; mk.style.display="none"; fbv.innerHTML="";
       tag.textContent=vocTagText();
       vd.style.display="block"; vd.className="verdict ok"; vd.textContent="✓ Marked known — "+v.f+" (a future miss puts it back in rotation)";
       saveState(); refreshDash(); refreshVocTableIfOpen();
